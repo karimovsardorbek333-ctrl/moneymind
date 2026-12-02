@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Pencil, Search, Trash2 } from 'lucide-react';
-import type { Category, Transaction, TransactionFilters } from '../types/finance';
+import type { Category, PaymentCard, Transaction, TransactionFilters } from '../types/finance';
 import { formatCurrency, formatDateRu, getCategoryIcon } from '../utils/financeHelpers';
 
 interface TransactionListProps {
   transactions: Transaction[];
+  paymentCards: PaymentCard[];
   categories: Category[];
   filters: TransactionFilters;
   selectedMonth: string;
@@ -14,7 +15,7 @@ interface TransactionListProps {
   onDelete: (id: string) => void;
 }
 
-export function TransactionList({ transactions, categories, filters, selectedMonth, onFiltersChange, onResetFilters, onEdit, onDelete }: TransactionListProps) {
+export function TransactionList({ transactions, paymentCards, categories, filters, selectedMonth, onFiltersChange, onResetFilters, onEdit, onDelete }: TransactionListProps) {
   const filtered = useMemo(() => transactions
     .filter((tx) => tx.date.startsWith(selectedMonth))
     .filter((tx) => filters.type === 'all' || tx.type === filters.type)
@@ -56,10 +57,11 @@ export function TransactionList({ transactions, categories, filters, selectedMon
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {filtered.map((tx) => {
               const category = categories.find((item) => item.id === tx.categoryId);
+              const paymentCard = paymentCards.find((card) => card.id === tx.paymentCardId);
               const CategoryIcon = category ? getCategoryIcon(category.icon) : null;
               return (
                 <tr key={tx.id} className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
-                  <td className="px-6 py-3.5"><div className="flex items-center gap-3"><span className={`rounded-xl p-2 ${tx.type === 'income' ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'}`}>{tx.type === 'income' ? <ArrowDownLeft size={17} /> : <ArrowUpRight size={17} />}</span><div><p className="font-medium text-slate-800 dark:text-slate-100">{tx.title}</p>{tx.note && <p className="mt-0.5 max-w-48 truncate text-xs text-slate-400">{tx.note}</p>}</div></div></td>
+                  <td className="px-6 py-3.5"><div className="flex items-center gap-3"><span className={`rounded-xl p-2 ${tx.type === 'income' ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'}`}>{tx.type === 'income' ? <ArrowDownLeft size={17} /> : <ArrowUpRight size={17} />}</span><div><p className="font-medium text-slate-800 dark:text-slate-100">{tx.title}</p>{tx.note && <p className="mt-0.5 max-w-48 truncate text-xs text-slate-400">{tx.note}</p>}{paymentCard && <p className="mt-0.5 text-xs text-slate-400">{paymentCard.bankName} · {paymentCard.network} ···· {paymentCard.last4}</p>}</div></div></td>
                   <td className="px-4 py-3.5"><span className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300">{CategoryIcon && <CategoryIcon size={15} style={{ color: category?.color }} />}{category?.name ?? 'Без категории'}</span></td>
                   <td className="px-4 py-3.5 text-slate-500 dark:text-slate-400">{formatDateRu(tx.date)}</td>
                   <td className={`px-4 py-3.5 text-right font-semibold ${tx.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-100'}`}>{tx.type === 'income' ? '+' : '−'}{formatCurrency(tx.amount)}</td>

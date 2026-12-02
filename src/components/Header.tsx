@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, BarChart3, CalendarDays, LayoutDashboard, Moon, Plus, ReceiptText, Sprout, Sun, WalletCards } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart3, CalendarDays, CreditCard, LayoutDashboard, Moon, Plus, ReceiptText, Sprout, Sun, WalletCards } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import type { Theme } from '../types/finance';
 import { formatMonthLabel, shiftMonthKey } from '../utils/financeHelpers';
 
@@ -15,9 +16,24 @@ const navigation = [
   { label: 'Аналитика', icon: BarChart3, href: '#statistics' },
   { label: 'Бюджет', icon: WalletCards, href: '#budget' },
   { label: 'Операции', icon: ReceiptText, href: '#transactions' },
+  { label: 'Карты', icon: CreditCard, href: '#cards' },
 ];
 
 export function Header({ selectedMonth, onMonthChange, theme, onToggleTheme, onOpenAddModal }: HeaderProps) {
+  const [activeHref, setActiveHref] = useState('#overview');
+
+  useEffect(() => {
+    const updateActiveHref = () => {
+      const currentHref = navigation.some((item) => item.href === window.location.hash)
+        ? window.location.hash
+        : '#overview';
+      setActiveHref(currentHref);
+    };
+    updateActiveHref();
+    window.addEventListener('hashchange', updateActiveHref);
+    return () => window.removeEventListener('hashchange', updateActiveHref);
+  }, []);
+
   return (
     <>
       <aside className="mm-sidebar">
@@ -27,10 +43,10 @@ export function Header({ selectedMonth, onMonthChange, theme, onToggleTheme, onO
         </a>
         <p className="mm-nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</p>
         <nav className="mm-navigation" aria-label="Основная навигация">
-          {navigation.map(({ label, icon: Icon, href }, index) => (
-            <a key={href} href={href} className={index === 0 ? 'mm-nav-link is-active' : 'mm-nav-link'}>
+          {navigation.map(({ label, icon: Icon, href }) => (
+            <a key={href} href={href} className={activeHref === href ? 'mm-nav-link is-active' : 'mm-nav-link'}>
               <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
-              {index === 0 && <span className="mm-nav-dot" />}
+              {activeHref === href && <span className="mm-nav-dot" />}
             </a>
           ))}
         </nav>

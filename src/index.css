@@ -596,6 +596,197 @@ textarea {
   box-shadow: 0 4px 16px rgba(59, 68, 46, .025);
 }
 
+.mm-cards-section {
+  margin-bottom: 40px;
+  scroll-margin-top: 100px;
+}
+
+.mm-cards-panel {
+  border: 1px solid #e9e8df;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .72);
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(59, 68, 46, .025);
+}
+
+.mm-cards-toolbar,
+.mm-card-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mm-cards-toolbar h3,
+.mm-card-history-heading h3 {
+  margin: 0;
+  color: #334438;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.mm-cards-toolbar p,
+.mm-card-history-heading p,
+.mm-cards-empty {
+  margin: 5px 0 0;
+  color: #898f81;
+  font-size: 11px;
+}
+
+.mm-card-add-button,
+.mm-card-save-button {
+  display: inline-flex;
+  min-height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: #345b43;
+  padding: 0 12px;
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.mm-card-add-button:hover,
+.mm-card-save-button:hover {
+  background: #254a34;
+}
+
+.mm-card-privacy-note {
+  margin: 17px 0;
+  border-left: 2px solid #a6b998;
+  padding-left: 10px;
+  color: #898f81;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.mm-card-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  border: 1px solid #e9e8df;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.mm-card-form label {
+  color: #596456;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mm-card-form input,
+.mm-card-form select {
+  width: 100%;
+  min-height: 37px;
+  margin-top: 6px;
+  border: 1px solid #e4e3d8;
+  border-radius: 7px;
+  background: #fffefa;
+  padding: 0 9px;
+  color: #364438;
+  font: inherit;
+  font-size: 11px;
+}
+
+.mm-card-form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b85e4d;
+  font-size: 11px;
+}
+
+.mm-card-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.mm-card-cancel-button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  padding: 0 12px;
+  color: #737c70;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.mm-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 10px;
+  margin: 17px 0 25px;
+}
+
+.mm-payment-card {
+  display: flex;
+  min-width: 0;
+  min-height: 72px;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #e7e7dc;
+  border-radius: 10px;
+  background: #fbfaf6;
+  padding: 12px;
+  color: #334438;
+  cursor: pointer;
+  text-align: left;
+  transition: .18s ease;
+}
+
+.mm-payment-card:hover,
+.mm-payment-card.is-selected {
+  border-color: #9eb292;
+  background: #f0f3eb;
+}
+
+.mm-payment-card-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: #e6ecdf;
+  color: #54784e;
+}
+
+.mm-payment-card strong,
+.mm-payment-card small {
+  display: block;
+}
+
+.mm-payment-card strong {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.mm-payment-card small {
+  margin-top: 4px;
+  color: #898f81;
+  font-size: 9px;
+}
+
+.mm-card-history-heading {
+  margin: 0 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid #e9e8df;
+}
+
+.mm-cards-panel > section {
+  margin-bottom: 0 !important;
+}
+
 .mm-footer {
   display: flex;
   justify-content: space-between;
@@ -723,6 +914,53 @@ html.dark .mm-content > section > article.rounded-2xl,
 html.dark .mm-content > section.rounded-2xl {
   border-color: #334136;
   background: #202e24;
+}
+
+html.dark .mm-cards-panel {
+  border-color: #334136;
+  background: #202e24;
+}
+
+html.dark .mm-cards-toolbar h3,
+html.dark .mm-card-history-heading h3,
+html.dark .mm-payment-card {
+  color: #e0e8da;
+}
+
+html.dark .mm-cards-toolbar p,
+html.dark .mm-card-history-heading p,
+html.dark .mm-card-privacy-note,
+html.dark .mm-cards-empty,
+html.dark .mm-payment-card small {
+  color: #a4b09f;
+}
+
+html.dark .mm-card-form,
+html.dark .mm-card-history-heading {
+  border-color: #334136;
+}
+
+html.dark .mm-card-form label {
+  color: #c4cfbd;
+}
+
+html.dark .mm-card-form input,
+html.dark .mm-card-form select,
+html.dark .mm-payment-card {
+  border-color: #3a493c;
+  background-color: #1b291f;
+  color: #e3e9de;
+}
+
+html.dark .mm-payment-card:hover,
+html.dark .mm-payment-card.is-selected {
+  border-color: #6f8f62;
+  background: #293b2d;
+}
+
+html.dark .mm-payment-card-icon {
+  background: #304332;
+  color: #bfd0b5;
 }
 
 html.dark .mm-content > section > article.rounded-2xl h2,
@@ -921,6 +1159,37 @@ html.dark .mm-footer {
   .mm-content > section > article.rounded-2xl,
   .mm-content > section.rounded-2xl {
     padding: 16px;
+  }
+
+  .mm-cards-panel {
+    padding: 16px;
+  }
+
+  .mm-cards-toolbar,
+  .mm-card-history-heading {
+    align-items: flex-start;
+  }
+
+  .mm-cards-toolbar,
+  .mm-card-history-heading {
+    flex-direction: column;
+  }
+
+  .mm-card-form {
+    grid-template-columns: 1fr;
+  }
+
+  .mm-card-form-error,
+  .mm-card-form-actions {
+    grid-column: auto;
+  }
+
+  .mm-card-form-actions {
+    justify-content: stretch;
+  }
+
+  .mm-card-form-actions > button {
+    flex: 1;
   }
 
   .mm-footer {

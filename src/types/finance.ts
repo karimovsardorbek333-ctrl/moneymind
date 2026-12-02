@@ -26,6 +26,14 @@ export interface Transaction {
   categoryId: string;
   date: string;
   note?: string;
+  paymentCardId?: string;
+}
+
+export interface PaymentCard {
+  id: string;
+  bankName: string;
+  network: 'Humo' | 'Uzcard';
+  last4: string;
 }
 
 export interface BudgetLimit {

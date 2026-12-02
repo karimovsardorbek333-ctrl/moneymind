@@ -4,6 +4,7 @@ import { BudgetProgress } from './components/BudgetProgress';
 import { ChartsSection } from './components/ChartsSection';
 import { DashboardStats } from './components/DashboardStats';
 import { Header } from './components/Header';
+import { PaymentCardsSection } from './components/PaymentCardsSection';
 import { TransactionList } from './components/TransactionList';
 import { TransactionModal } from './components/TransactionModal';
 import {
@@ -12,7 +13,7 @@ import {
   createInitialTransactions,
 } from './data/initialData';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import type { BudgetLimit, Theme, Transaction, TransactionFilters } from './types/finance';
+import type { BudgetLimit, PaymentCard, Theme, Transaction, TransactionFilters } from './types/finance';
 import { getCurrentMonthKey } from './utils/financeHelpers';
 
 const INITIAL_FILTERS: TransactionFilters = {
@@ -34,6 +35,10 @@ export function App() {
   const [budget, setBudget] = useLocalStorage<BudgetLimit>(
     'moneymind_budget',
     INITIAL_BUDGET_LIMIT,
+  );
+  const [paymentCards, setPaymentCards] = useLocalStorage<PaymentCard[]>(
+    'moneymind_payment_cards',
+    [],
   );
 
   const [selectedMonth, setSelectedMonth] = useState<string>(getCurrentMonthKey);
@@ -195,6 +200,7 @@ export function App() {
           <div className="mm-section-heading mm-transactions-heading" id="transactions"><div><p className="mm-eyebrow">КАЖДАЯ ПОКУПКА — ЧАСТЬ ИСТОРИИ</p><h2>Последние операции</h2></div><span className="mm-section-index">03 / ИСТОРИЯ</span></div>
           <TransactionList
             transactions={transactions}
+            paymentCards={paymentCards}
             categories={categories}
             filters={filters}
             selectedMonth={selectedMonth}
@@ -202,6 +208,16 @@ export function App() {
             onResetFilters={() => setFilters(INITIAL_FILTERS)}
             onEdit={handleEditTransaction}
             onDelete={handleDeleteTransaction}
+          />
+          <PaymentCardsSection
+            paymentCards={paymentCards}
+            transactions={transactions}
+            categories={categories}
+            selectedMonth={selectedMonth}
+            onAddPaymentCard={(card) => setPaymentCards((previous) => [...previous, card])}
+            onOpenAddModal={handleOpenAddModal}
+            onEditTransaction={handleEditTransaction}
+            onDeleteTransaction={handleDeleteTransaction}
           />
           <footer className="mm-footer"><span><Sprout size={15} /> Финансы в гармонии.</span><span>MoneyMind · ваш личный ритм</span></footer>
         </div>
@@ -216,6 +232,8 @@ export function App() {
           }}
           onSave={handleSaveTransaction}
           categories={categories}
+          paymentCards={paymentCards}
+          onAddPaymentCard={(card) => setPaymentCards((previous) => [...previous, card])}
           editingTransaction={editingTransaction}
           defaultMonth={selectedMonth}
         />
